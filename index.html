@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Chat With Your Documents - RAG App</title>
+<style>
+body{font-family:Arial;max-width:800px;margin:30px auto;padding:20px;background:#f4f6fb}
+.box{background:white;padding:20px;border-radius:12px;margin-bottom:20px}
+textarea,input{width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{background:#2563eb;color:white;border:none;padding:12px 20px;border-radius:8px;cursor:pointer}
+.chunk{background:#eef2ff;padding:10px;border-radius:8px;margin:8px 0}
+</style>
+</head>
+<body>
+<h1>📄 Chat With Your Documents</h1>
+<p>RAG Demo: Embeddings, Chunking & Vector Search</p>
+<div class="box">
+<h3>1. Paste Your Document</h3>
+<textarea id="doc" rows="8">Artificial Intelligence is changing the world. Machine Learning is a part of AI. Deep Learning uses neural networks. RAG means Retrieval Augmented Generation. RAG helps AI answer questions from documents. Embeddings convert text into numbers called vectors. Vector databases store these embeddings and search similar text quickly.</textarea>
+<button onclick="processDoc()">Process Document</button>
+<div id="chunks"></div>
+</div>
+<div class="box">
+<h3>2. Ask a Question</h3>
+<input id="q" placeholder="Example: What is RAG?">
+<button onclick="ask()">Ask</button>
+<div id="ans"></div>
+</div>
+<script>
+let chunks=[];
+function processDoc(){
+let text=document.getElementById('doc').value;
+chunks=text.split('.').map(s=>s.trim()).filter(s=>s.length>5);
+document.getElementById('chunks').innerHTML='<h4>Chunks Created: '+chunks.length+'</h4>'+chunks.map((c,i)=>'<div class="chunk"><b>Chunk '+(i+1)+':</b> '+c+'.</div>').join('');
+}
+function ask(){
+if(chunks.length==0)processDoc();
+let q=document.getElementById('q').value.toLowerCase();
+let words=q.split(' ');let best='',score=-1;
+chunks.forEach(c=>{let s=0;words.forEach(w=>{if(c.toLowerCase().includes(w))s++});if(s>score){score=s;best=c;}});
+document.getElementById('ans').innerHTML='<div class="chunk"><b>Retrieved Chunk:</b> '+best+'.<br><br><b>Answer:</b> '+best+'.</div>';
+}
+</script>
+</body>
+</html>
